@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آموزشگاه کدنویسی | HTML، CSS و Python</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--html:#e44d26;--css:#2965f1;--python:#2e9e5b;--accent:#7c3aed;--gold:#f5b700}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#f6f7fb}
+.c-html{--c:var(--html)}.c-css{--c:var(--css)}.c-python{--c:var(--python)}
+.hero{background:linear-gradient(135deg,var(--html),var(--accent) 45%,var(--css) 75%,var(--python));color:#fff;padding:5rem 0}
+.navbar{background:#1f2340}
+.course-card{border:0;border-top:6px solid var(--c);border-radius:1rem;transition:.2s}
+.course-card:hover{transform:translateY(-6px);box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.course-card .icon{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;margin:auto}
+.btn-c{background:var(--c);color:#fff;border:0}.btn-c:hover{filter:brightness(.9);color:#fff}
+.btn-outline-c{border:2px solid var(--c);color:var(--c);background:#fff;font-weight:700}
+.btn-check:checked+.btn-outline-c,.btn-outline-c.active{background:var(--c);color:#fff}
+.accordion-button:not(.collapsed){background:color-mix(in srgb,var(--c) 15%,#fff);color:#222}
+pre{direction:ltr;text-align:left;background:#1f2340;color:#9be9a8;padding:1rem;border-radius:.7rem;margin:.5rem 0 0}
+.opt{text-align:right;border:2px solid #dee2e6;background:#fff}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.right{background:#d1e7dd;border-color:#198754}.opt.wrong{background:#f8d7da;border-color:#dc3545}
+.section-title{font-weight:900;border-right:8px solid var(--accent);padding-right:.8rem}
+footer{background:#1f2340;color:#cbd0f0}
+.route{display:flex;margin-bottom:1.5rem}
+.st{flex:1;text-align:center;position:relative;cursor:not-allowed;color:#999}
+.st:not(:first-child)::before{content:'';position:absolute;top:53px;left:50%;width:100%;height:6px;background:#dee2e6}
+.st.open{cursor:pointer;color:#333}
+.st.open:not(:first-child)::before{background:var(--c)}
+.train{height:28px;font-size:1.3rem}
+.dot{width:56px;height:56px;border-radius:50%;margin:0 auto;position:relative;z-index:1;display:grid;place-items:center;font-weight:900;border:5px solid #dee2e6;background:#fff}
+.st.done .dot{background:var(--c);border-color:var(--c);color:#fff}
+.st.cur .dot{border-color:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent)}
+.st.cur:not(.done) .dot{color:var(--c)}
+.st small{display:block;margin-top:.4rem;font-weight:700}
+
+/* ===== animations ===== */
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes down{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-30px) rotate(8deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(245,183,0,.6)}50%{box-shadow:0 0 0 14px rgba(245,183,0,0)}}
+@keyframes pop{0%{transform:scale(.9)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+@keyframes ride{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.hero{position:relative;overflow:hidden;background-size:300% 300%;animation:flow 14s ease infinite}
+.hero .container{position:relative;z-index:1}
+.hero h1{animation:up .8s both}.hero .lead{animation:up .8s .2s both}
+.hero .btn{animation:up .8s .4s both}
+.hero .btn-warning{animation:up .8s .4s both,glow 2.2s 1.2s infinite}
+.fl{position:absolute;font:900 2rem monospace;opacity:.25;pointer-events:none;animation:drift 8s ease-in-out infinite}
+.navbar{animation:down .6s}
+.course-card .icon{animation:floatY 3s ease-in-out infinite}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.st.cur .dot{animation:ring 1.6s infinite}
+.train{animation:ride .6s ease-out}.bob{display:inline-block;animation:bob 1s ease-in-out infinite}
+#bar{transition:width .8s ease}
+.slide{animation:slideIn .5s ease-out}
+.opt{transition:.2s}.opt:hover:not(:disabled){transform:translateX(-6px)}
+.opt.wrong{animation:shake .4s}.opt.right{animation:pop .5s}
+.cf{position:fixed;top:-14px;width:10px;height:14px;z-index:2000;pointer-events:none;animation:fall linear forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.file-card{border:0;border-top:4px solid var(--c);box-shadow:0 4px 14px rgba(0,0,0,.08);border-radius:.8rem}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-md navbar-dark sticky-top">
+ <div class="container">
+  <a class="navbar-brand fw-bold" href="#">&lt;/&gt; آموزشگاه کدنویسی</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv"><span class="navbar-toggler-icon"></span></button>
+  <div id="nv" class="collapse navbar-collapse">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" href="#courses">دوره‌ها</a></li>
+    <li class="nav-item"><a class="nav-link" href="#path">مسیر یادگیری</a></li>
+    <li class="nav-item"><a class="nav-link" href="#files">آزمون‌ها و سوالات</a></li>
+   </ul>
+   <div id="authArea" class="d-flex align-items-center ms-md-3 py-2"></div>
+  </div>
+ </div>
+</nav>
+
+<header class="hero text-center">
+ <span class="fl" style="right:7%;top:18%">&lt;/&gt;</span>
+ <span class="fl" style="left:9%;top:25%;animation-delay:-2s">{ }</span>
+ <span class="fl" style="right:22%;bottom:12%;animation-delay:-4s">py</span>
+ <span class="fl" style="left:25%;bottom:15%;animation-delay:-6s">#</span>
+ <div class="container">
+  <h1 class="display-4 fw-black fw-bold">برنامه‌نویسی را از صفر یاد بگیر</h1>
+  <p class="lead my-4">درسنامه‌های ساده و آزمون‌های تعاملی برای HTML، CSS و Python</p>
+  <a href="#path" class="btn btn-warning btn-lg fw-bold px-4">شروع سفر یادگیری</a>
+ </div>
+</header>
+
+<section id="courses" class="container py-5">
+ <h2 class="section-title mb-4">دوره‌ها</h2>
+ <div class="row g-4">
+  <div class="col-md-4"><div class="card course-card c-html h-100 text-center p-4"><div class="icon mb-3">HTML</div><h5 class="fw-bold">ساختار صفحه وب</h5><p class="text-muted">تگ‌ها، لینک‌ها، تصاویر و ساختار یک صفحه.</p></div></div>
+  <div class="col-md-4"><div class="card course-card c-css h-100 text-center p-4"><div class="icon mb-3">CSS</div><h5 class="fw-bold">زیباسازی صفحه</h5><p class="text-muted">رنگ، فاصله‌ها و چیدمان با Flexbox.</p></div></div>
+  <div class="col-md-4"><div class="card course-card c-python h-100 text-center p-4"><div class="icon mb-3">Py</div><h5 class="fw-bold">زبان Python</h5><p class="text-muted">متغیر، شرط و حلقه؛ شروع منطق برنامه‌نویسی.</p></div></div>
+ </div>
+</section>
+
+<section id="path" class="container py-5">
+ <h2 class="section-title mb-4">مسیر یادگیری؛ ایستگاه به ایستگاه</h2>
+ <div id="pathTabs" class="d-flex gap-2 mb-4 flex-wrap"></div>
+ <div id="pathWrap">
+  <div id="route" class="route"></div>
+  <div class="progress mb-4" style="height:10px"><div id="bar" class="progress-bar progress-bar-striped progress-bar-animated" style="background:var(--c)"></div></div>
+  <div id="stBody" class="card border-0 shadow-sm p-4"></div>
+ </div>
+</section>
+
+<section id="files" class="py-5 bg-white"><div class="container">
+ <h2 class="section-title mb-4">آزمون‌ها و سوالات (PDF)</h2>
+ <div id="filesBody"></div>
+</div></section>
+
+<div class="modal fade" id="loginM" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content p-3">
+ <h5 class="fw-bold mb-3">ورود به سایت</h5>
+ <div class="btn-group w-100 mb-3">
+  <input type="radio" class="btn-check" name="lr" id="lr1" value="student" checked><label class="btn btn-outline-success" for="lr1">دانش‌آموز</label>
+  <input type="radio" class="btn-check" name="lr" id="lr2" value="teacher"><label class="btn btn-outline-primary" for="lr2">مدرس</label>
+  <input type="radio" class="btn-check" name="lr" id="lr3" value="admin"><label class="btn btn-outline-danger" for="lr3">مدیر سایت</label>
+ </div>
+ <input id="lu" class="form-control mb-2" placeholder="نام کاربری" dir="ltr">
+ <input id="lp" type="password" class="form-control mb-2" placeholder="رمز عبور" dir="ltr">
+ <div id="lmsg" class="text-danger fw-bold mb-2"></div>
+ <button id="lgo" class="btn btn-dark w-100">ورود</button>
+ <div class="text-center mt-3 small">حساب ندارید؟ <a href="#" onclick="swap('loginM','regM');return false">ثبت‌نام</a></div>
+</div></div></div>
+
+<div class="modal fade" id="regM" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content p-3">
+ <h5 class="fw-bold mb-3">ثبت‌نام</h5>
+ <div class="btn-group w-100 mb-3">
+  <input type="radio" class="btn-check" name="rr" id="rr1" value="student" checked><label class="btn btn-outline-success" for="rr1">دانش‌آموز</label>
+  <input type="radio" class="btn-check" name="rr" id="rr2" value="teacher"><label class="btn btn-outline-primary" for="rr2">مدرس</label>
+ </div>
+ <input id="rn" class="form-control mb-2" placeholder="نام و نام خانوادگی">
+ <input id="ru" class="form-control mb-2" placeholder="نام کاربری (حروف انگلیسی، ۳ تا ۲۰ کاراکتر)" dir="ltr">
+ <input id="rp" type="password" class="form-control mb-2" placeholder="رمز عبور (حداقل ۶ کاراکتر)" dir="ltr">
+ <div class="small text-muted mb-2">حساب مدرس پس از تأیید مدیر سایت فعال می‌شود.</div>
+ <div id="rmsg" class="fw-bold mb-2"></div>
+ <button id="rgo" class="btn btn-dark w-100">ایجاد حساب</button>
+ <div class="text-center mt-3 small">حساب دارید؟ <a href="#" onclick="swap('regM','loginM');return false">ورود</a></div>
+</div></div></div>
+
+<footer class="py-4 text-center">ساخته‌شده با Bootstrap 5 | HTML، CSS و Python را با لذت یاد بگیرید</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const D={
+html:{name:'HTML',
+ L:[
+ ['ساختار پایه یک صفحه','هر صفحه HTML با اعلان نوع سند شروع می‌شود. تگ head اطلاعات صفحه و تگ body محتوای قابل نمایش را نگه می‌دارد.','<!DOCTYPE html>\n<html lang="fa">\n<head>\n  <title>صفحه من</title>\n</head>\n<body>\n  سلام دنیا!\n</body>\n</html>'],
+ ['تیترها و پاراگراف','تگ‌های h1 تا h6 برای تیتر و تگ p برای پاراگراف استفاده می‌شوند. h1 مهم‌ترین تیتر صفحه است.','<h1>تیتر اصلی</h1>\n<h2>تیتر فرعی</h2>\n<p>این یک پاراگراف است.</p>'],
+ ['لینک و تصویر','تگ a لینک و تگ img تصویر را نمایش می‌دهد. ویژگی href آدرس مقصد و src مسیر تصویر است.','<a href="https://example.com">رفتن به سایت</a>\n<img src="photo.jpg" alt="توضیح تصویر">']],
+ Q:[
+ ['کدام تگ بزرگ‌ترین تیتر را می‌سازد؟',['<h6>','<h1>','<p>','<head>'],1],
+ ['ویژگی آدرس مقصد در تگ a کدام است؟',['src','alt','href','link'],2],
+ ['محتوای قابل نمایش صفحه داخل کدام تگ قرار می‌گیرد؟',['<body>','<head>','<title>','<meta>'],0],
+ ['کدام تگ برای نمایش تصویر است؟',['<picture-tag>','<img>','<image-src>','<photo>'],1]]},
+css:{name:'CSS',
+ L:[
+ ['انتخابگر و رنگ','با انتخابگر مشخص می‌کنیم کدام عنصر استایل بگیرد. color رنگ متن و background رنگ پس‌زمینه را تعیین می‌کند.','h1 {\n  color: tomato;\n  background: #fff3cd;\n}\n.box { color: navy; }'],
+ ['مدل جعبه','هر عنصر یک جعبه است: content، padding (فاصله داخلی)، border (کادر) و margin (فاصله بیرونی).','.card {\n  padding: 16px;\n  border: 2px solid #2965f1;\n  margin: 20px;\n}'],
+ ['چیدمان با Flexbox','با display:flex فرزندان در یک ردیف کنار هم قرار می‌گیرند و با justify-content می‌توان آن‌ها را تراز کرد.','.row {\n  display: flex;\n  justify-content: space-between;\n  gap: 12px;\n}']],
+ Q:[
+ ['برای تغییر رنگ متن از کدام ویژگی استفاده می‌کنیم؟',['font-color','text-style','color','background'],2],
+ ['فاصله داخلی بین محتوا و کادر چیست؟',['margin','padding','border','gap'],1],
+ ['کدام مقدار چیدمان انعطاف‌پذیر ایجاد می‌کند؟',['display: flex','display: none','position: fixed','float: none'],0],
+ ['انتخابگر کلاس با چه نمادی شروع می‌شود؟',['#','.','*','@'],1]]},
+python:{name:'Python',
+ L:[
+ ['متغیر و print','متغیر نامی است برای نگهداری داده. تابع print مقدار را روی صفحه نمایش می‌دهد.','name = "Ali"\nage = 15\nprint("Hello", name)\nprint(age + 1)'],
+ ['شرط if','با if برنامه بر اساس یک شرط تصمیم می‌گیرد. تورفتگی (indent) در پایتون اهمیت دارد.','score = 18\nif score >= 10:\n    print("Passed")\nelse:\n    print("Failed")'],
+ ['حلقه for','حلقه for یک کار را چند بار تکرار می‌کند. تابع range اعداد را تولید می‌کند.','for i in range(1, 4):\n    print("Number", i)\n# 1 2 3']],
+ Q:[
+ ['کدام تابع خروجی را نمایش می‌دهد؟',['show()','print()','echo()','write()'],1],
+ ['در پایتون بلوک کد با چه چیزی مشخص می‌شود؟',['آکولاد {}','تورفتگی (indent)','پرانتز','نقطه‌ویرگول'],1],
+ ['خروجی range(1, 4) کدام اعداد است؟',['1 2 3 4','0 1 2 3','1 2 3','2 3 4'],2],
+ ['کدام گزینه یک متغیر معتبر تعریف می‌کند؟',['int x = 5','x = 5','var x := 5','5 = x'],1]]}
+};
+const P={};Object.keys(D).forEach(k=>P[k]={u:0,a:0,s:0,m:{}});let K='html';
+function btn(t,f){const x=document.createElement('button');x.className='btn btn-c fw-bold mt-3';x.textContent=t;x.onclick=f;return x}
+function tabs(){const el=document.getElementById('pathTabs');Object.keys(D).forEach((k,i)=>{const b=document.createElement('button');b.className='btn btn-outline-c c-'+k+(i?'':' active');b.textContent=D[k].name;b.onclick=()=>{[...el.children].forEach(x=>x.classList.remove('active'));b.classList.add('active');K=k;draw()};el.appendChild(b)})}
+function draw(){
+ const p=P[K],d=D[K];document.getElementById('pathWrap').className='c-'+K;
+ const r=document.getElementById('route');r.innerHTML='';
+ for(let i=0;i<4;i++){
+  const s=document.createElement('div');
+  s.className='st'+(i<=p.u?' open':'')+(i<p.u?' done':'')+(i===p.a?' cur':'');
+  s.innerHTML=`<div class="train">${i===p.a?'<span class="bob">🚆</span>':''}</div><div class="dot">${i<p.u?'✓':(i>p.u?'🔒':i+1)}</div><small>${i<3?d.L[i][0]:'ایستگاه پایانی'}</small>`;
+  if(i<=p.u)s.onclick=()=>{p.a=i;draw()};
+  r.appendChild(s)}
+ document.getElementById('bar').style.width=(p.u/4*100)+'%';
+ body();
+}
+function body(){
+ const p=P[K],d=D[K],i=p.a,b=document.getElementById('stBody');b.innerHTML='';b.classList.remove('slide');void b.offsetWidth;b.classList.add('slide');
+ if(i<3){const h=document.createElement('div');h.innerHTML=`<h4 class="fw-bold">ایستگاه ${i+1}: ${d.L[i][0]}</h4><p>${d.L[i][1]}</p><pre></pre>`;h.querySelector('pre').textContent=d.L[i][2];b.appendChild(h)}
+ else b.innerHTML='<h4 class="fw-bold">ایستگاه پایانی</h4><p>یک سؤال تا پایان مسیر باقی مانده است. موفق باشی!</p>';
+ const box=document.createElement('div');box.className='mt-4';b.appendChild(box);
+ if(i===3&&p.u===4){confetti();box.innerHTML=`<div class="alert alert-success fw-bold fs-5">🎉 تبریک! مسیر ${d.name} تمام شد. امتیاز شما: ${p.s} از 4</div>`;box.appendChild(btn('شروع دوباره مسیر',()=>{P[K]={u:0,a:0,s:0,m:{}};draw()}));return}
+ if(i<p.u){box.innerHTML='<div class="alert alert-success">این ایستگاه را گذرانده‌اید ✓</div>';box.appendChild(btn('ایستگاه بعد ←',()=>{p.a=i+1;draw()}));return}
+ const q=d.Q[i];
+ box.innerHTML=`<h6 class="fw-bold mb-3">سؤال ایستگاه: ${q[0]}</h6><div class="d-grid gap-2"></div><div class="fb mt-3 fw-bold"></div>`;
+ const g=box.querySelector('.d-grid'),fb=box.querySelector('.fb');
+ q[1].forEach((o,oi)=>{
+  const x=document.createElement('button');x.className='btn opt';x.textContent=o;x.dir='auto';
+  x.onclick=()=>{
+   if(oi===q[2]){
+    [...g.children].forEach(y=>y.disabled=true);x.classList.add('right');
+    if(!p.m[i])p.s++;p.u=i+1;
+    fb.innerHTML='<span class="text-success">آفرین! پاسخ درست بود.</span>';
+    fb.appendChild(btn(i<3?'حرکت به ایستگاه بعد ←':'مشاهده نتیجه',()=>{p.a=Math.min(i+1,3);draw()}));
+   }else{x.disabled=true;x.classList.add('wrong');p.m[i]=1;fb.innerHTML='<span class="text-danger">پاسخ درست نبود؛ درسنامه را مرور کن و دوباره تلاش کن.</span>'}
+  };
+  g.appendChild(x)})
+}
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LS={g:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const R={student:'دانش‌آموز',teacher:'مدرس',admin:'مدیر سایت'};let me=null;
+function hs(t){let x=5381;t='edu::'+t;for(let i=0;i<t.length;i++)x=((x<<5)+x+t.charCodeAt(i))|0;return 'h'+x}
+function seed(){const u=LS.g('users',[]);if(!u.length){u.push({u:'admin',p:hs('admin1234'),n:'مدیر سایت',r:'admin',ok:true});LS.s('users',u)}}
+function loadMe(){const u=LS.g('sess',null);me=LS.g('users',[]).find(x=>x.u===u)||null}
+function mk(t,c,f){const b=document.createElement('button');b.className=c;b.textContent=t;b.onclick=f;return b}
+function say(m,t,ok){m.className='mt-2 fw-bold text-'+(ok?'success':'danger');m.textContent=t}
+function swap(a,b){$(a).addEventListener('hidden.bs.modal',()=>bootstrap.Modal.getOrCreateInstance($(b)).show(),{once:true});bootstrap.Modal.getOrCreateInstance($(a)).hide()}
+function nav(){const a=$('authArea');
+ a.innerHTML=me?`<span class="text-white me-2">${esc(me.n)} <span class="badge bg-warning text-dark">${R[me.r]}</span></span><button class="btn btn-sm btn-outline-light" id="out">خروج</button>`:`<button class="btn btn-sm btn-warning me-2" data-bs-toggle="modal" data-bs-target="#loginM">ورود</button><button class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#regM">ثبت‌نام</button>`;
+ if(me)$('out').onclick=()=>{localStorage.removeItem('sess');me=null;render()}}
+$('lgo').onclick=()=>{const r=document.querySelector('input[name=lr]:checked').value,m=$('lmsg');
+ const x=LS.g('users',[]).find(y=>y.u===$('lu').value.trim()&&y.p===hs($('lp').value));
+ if(!x||x.r!==r){m.textContent='نام کاربری، رمز عبور یا نوع ورود درست نیست.';return}
+ if(!x.ok){m.textContent='حساب مدرس شما هنوز توسط مدیر سایت تأیید نشده است.';return}
+ LS.s('sess',x.u);me=x;m.textContent='';$('lp').value='';bootstrap.Modal.getInstance($('loginM')).hide();render()};
+$('rgo').onclick=()=>{const m=$('rmsg'),n=$('rn').value.trim(),u=$('ru').value.trim(),p=$('rp').value,r=document.querySelector('input[name=rr]:checked').value,us=LS.g('users',[]);
+ if(!n||!u||!p)return say(m,'همه فیلدها را پر کنید.');
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return say(m,'نام کاربری فقط شامل حروف انگلیسی، عدد و _ و ۳ تا ۲۰ کاراکتر باشد.');
+ if(p.length<6)return say(m,'رمز عبور حداقل ۶ کاراکتر باشد.');
+ if(us.some(x=>x.u===u))return say(m,'این نام کاربری قبلاً ثبت شده است.');
+ us.push({u,p:hs(p),n,r,ok:r==='student'});
+ if(!LS.s('users',us))return say(m,'ذخیره‌سازی مرورگر در دسترس نیست.');
+ say(m,r==='student'?'ثبت‌نام انجام شد. اکنون وارد شوید.':'ثبت‌نام انجام شد. پس از تأیید مدیر می‌توانید وارد شوید.',true);
+ ['rn','ru','rp'].forEach(i=>$(i).value='')};
+function render(){nav();const b=$('filesBody');
+ if(!me){b.innerHTML='<div class="alert alert-info">برای دیدن آزمون‌ها و سوالات، ابتدا وارد شوید یا ثبت‌نام کنید.</div>';return}
+ let h='';
+ if(me.r!=='student')h+=`<div class="card border-0 shadow-sm p-3 mb-4"><h6 class="fw-bold">بارگذاری فایل جدید</h6><div class="row g-2">
+ <div class="col-md-4"><input id="ut" class="form-control" placeholder="عنوان (مثلاً آزمون میان‌ترم HTML)"></div>
+ <div class="col-md-2"><select id="uty" class="form-select"><option>آزمون</option><option>سوالات</option></select></div>
+ <div class="col-md-2"><select id="uc" class="form-select"><option value="html">HTML</option><option value="css">CSS</option><option value="python">Python</option></select></div>
+ <div class="col-md-4"><input id="uf" type="file" accept="application/pdf" class="form-control"></div></div>
+ <div><button id="up" class="btn btn-primary mt-3">بارگذاری</button></div><div id="umsg" class="mt-2"></div></div>`;
+ h+='<div id="flist" class="row g-3"></div>';
+ if(me.r==='admin')h+=`<div class="card border-0 shadow-sm p-3 mt-5"><h6 class="fw-bold">مدیریت کاربران</h6><div class="table-responsive"><table class="table align-middle"><thead><tr><th>نام</th><th>نام کاربری</th><th>نقش</th><th>وضعیت</th><th></th></tr></thead><tbody id="utb"></tbody></table></div>
+ <div class="input-group mt-2" style="max-width:380px"><input id="np" type="password" class="form-control" placeholder="رمز جدید مدیر" dir="ltr"><button id="npb" class="btn btn-danger">تغییر رمز</button></div><div id="nmsg"></div></div>`;
+ b.innerHTML=h;list();
+ if(me.r!=='student')$('up').onclick=upload;
+ if(me.r==='admin'){users();$('npb').onclick=()=>{const v=$('np').value,us=LS.g('users',[]),x=us.find(y=>y.u===me.u);if(v.length<6)return say($('nmsg'),'رمز حداقل ۶ کاراکتر باشد.');x.p=hs(v);LS.s('users',us);me=x;$('np').value='';say($('nmsg'),'رمز مدیر تغییر کرد ✓',true)}}}
+function blob(f){const bin=atob(f.data.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'application/pdf'})}
+function list(){const fs=LS.g('files',[]),b=$('flist');b.innerHTML=fs.length?'':'<div class="text-muted">هنوز فایلی بارگذاری نشده است.</div>';
+ fs.slice().reverse().forEach(f=>{const c=document.createElement('div');c.className='col-md-6 c-'+f.course;
+  c.innerHTML=`<div class="card file-card h-100"><div class="card-body"><span class="badge" style="background:var(--c)">${D[f.course].name}</span> <span class="badge bg-secondary">${f.type}</span><h6 class="fw-bold mt-2">${esc(f.t)}</h6><small class="text-muted">توسط ${esc(f.by)} | ${esc(f.d)}</small><div class="mt-3 d-flex gap-2 act"></div></div></div>`;
+  const a=c.querySelector('.act');
+  a.append(mk('مشاهده','btn btn-sm btn-c',()=>window.open(URL.createObjectURL(blob(f)))),
+   mk('دانلود','btn btn-sm btn-outline-secondary',()=>{const l=document.createElement('a');l.href=URL.createObjectURL(blob(f));l.download=f.t+'.pdf';l.click()}));
+  if(me.r==='admin'||f.u===me.u)a.append(mk('حذف','btn btn-sm btn-outline-danger',()=>{if(confirm('این فایل حذف شود؟')){LS.s('files',LS.g('files',[]).filter(x=>x.id!==f.id));list()}}));
+  b.appendChild(c)})}
+function upload(){const f=$('uf').files[0],t=$('ut').value.trim(),m=$('umsg');
+ if(!t||!f)return say(m,'عنوان و فایل PDF را وارد کنید.');
+ if(f.type!=='application/pdf')return say(m,'فقط فایل PDF مجاز است.');
+ if(f.size>1.5e6)return say(m,'حجم فایل باید کمتر از ۱٫۵ مگابایت باشد.');
+ const r=new FileReader();r.onload=()=>{const fs=LS.g('files',[]);fs.push({id:Date.now(),t,type:$('uty').value,course:$('uc').value,by:me.n,u:me.u,d:new Date().toLocaleDateString('fa-IR'),data:r.result});
+  if(!LS.s('files',fs))return say(m,'حافظه مرورگر پر است؛ ابتدا چند فایل قدیمی را حذف کنید.');
+  say(m,'فایل بارگذاری شد ✓',true);$('ut').value='';$('uf').value='';list()};r.readAsDataURL(f)}
+function users(){const us=LS.g('users',[]),b=$('utb');b.innerHTML='';
+ us.forEach(x=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${esc(x.n)}</td><td dir="ltr">${esc(x.u)}</td><td>${R[x.r]}</td><td>${x.ok?'فعال':'<span class="text-warning fw-bold">در انتظار تأیید</span>'}</td><td><div class="d-flex gap-1 act"></div></td>`;
+  const a=tr.querySelector('.act');
+  if(!x.ok)a.append(mk('تأیید','btn btn-sm btn-success',()=>{x.ok=true;LS.s('users',us);users()}));
+  if(x.r!=='admin')a.append(mk('حذف','btn btn-sm btn-outline-danger',()=>{if(confirm('این کاربر حذف شود؟')){LS.s('users',us.filter(y=>y.u!==x.u));users()}}));
+  b.appendChild(tr)})}
+function confetti(){const c=['#e44d26','#2965f1','#2e9e5b','#f5b700','#7c3aed'];for(let n=0;n<60;n++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:${c[n%5]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),5000)}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('#courses .col-md-4,.section-title,#pathTabs').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%3)*.15+'s';io.observe(e)});
+tabs();draw();seed();loadMe();render();
+</script>
+</body>
+</html>
